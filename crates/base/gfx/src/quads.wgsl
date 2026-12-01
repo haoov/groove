@@ -5,6 +5,7 @@ struct VsOut {
   @location(2) half: vec2<f32>,
   @location(3) shape: vec4<f32>,
   @location(4) lattice: f32,
+  @location(5) segment: vec4<f32>,
 };
 
 @vertex
@@ -15,6 +16,7 @@ fn vs(
   @location(3) half: vec2<f32>,
   @location(4) shape: vec4<f32>,
   @location(5) lattice: f32,
+  @location(6) segment: vec4<f32>,
 ) -> VsOut {
   var out: VsOut;
   out.pos = vec4<f32>(pos, 0.0, 1.0);
@@ -23,6 +25,7 @@ fn vs(
   out.half = half;
   out.shape = shape;
   out.lattice = lattice;
+  out.segment = segment;
   return out;
 }
 
@@ -54,12 +57,24 @@ fn kept(in: VsOut, radius: f32, blur: f32) -> f32 {
   return 1.0 - smoothstep(-blur, blur, d);
 }
 
+// How far `p` stands from the segment `a` to `b`.
+fn from_segment(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
+  let pa = p - a;
+  let ba = b - a;
+  let h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
+  return length(pa - ba * h);
+}
+
 @fragment
 fn fs(in: VsOut) -> @location(0) vec4<f32> {
   let radius = in.shape.x;
   let stroke = in.shape.y;
   let blur = in.shape.z;
   let hatch = in.shape.w;
+  if (any(in.segment != vec4<f32>(0.0))) {
+    let d = from_segment(in.local, in.segment.xy, in.segment.zw) - 0.5 * stroke;
+    return vec4<f32>(in.color.rgb, in.color.a * clamp(0.5 - d, 0.0, 1.0));
+  }
   if (in.lattice > 0.0) {
     let width = 0.5 * max(stroke, 1.0) + 0.5;
     let edge = clamp(width - into_hex(in.pos.xy, in.lattice), 0.0, 1.0);

@@ -8,6 +8,7 @@ mod approval;
 mod argo;
 mod attention;
 mod cells;
+mod chart;
 mod chord;
 mod cluster;
 mod config;
@@ -57,6 +58,10 @@ pub use argo::{
 };
 pub use attention::{Attention, MrFacts, Thresholds, attention, starts_today};
 pub use cells::{cell_value, compare_cells};
+pub use chart::{
+    Chart, ChartOrigin, ChartRange, MetricsService, NewChart, POINTS, SERIES_MAX, Series, Summary,
+    Trend, expression_of, tail,
+};
 pub use chord::{Chord, Stroke};
 pub use cluster::{
     Attached, Builtin, KindHeading, KubeAuth, KubeContext, KubeKind, Login, ObjectRow, TableColumn,

@@ -81,7 +81,8 @@ pub fn pointed(ui: &mut Ui, app: &AppState, hits: &Hits, metrics: Metrics) -> bo
         .map(|(path, at)| Pointed { path, at });
     let moved = ui.session.pointed != here;
     ui.session.pointed = here;
-    moved
+    let charted = super::pointer::graph_pointed(ui, app, hits, ui.at);
+    moved || charted
 }
 
 /// What the servers say of the spot the pointer has rested on, asked once.

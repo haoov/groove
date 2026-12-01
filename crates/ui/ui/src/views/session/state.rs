@@ -85,6 +85,9 @@ pub struct SessionUi {
     /// Which notes the sidebar's list shows.
     pub showing: Showing,
     pub resources: crate::views::session::resources::ResourcesUi,
+    pub graphs: crate::views::session::graphs::GraphsUi,
+    /// How far the graphs tab is scrolled, in pixels.
+    pub graphs_scroll: f32,
     /// The Resources tab of each other session, as it was left.
     pub resources_of: std::collections::BTreeMap<
         groove_types::SessionId,

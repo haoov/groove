@@ -6,6 +6,7 @@ mod app;
 mod bar;
 mod board;
 mod copy;
+mod graphs;
 mod listed;
 mod moves;
 mod naming;
@@ -101,6 +102,7 @@ fn in_session(
             return resources::in_resources((key, mods), ui, app);
         }
         Some(Typed::ArgoSearch) => return resources::in_argo((key, mods), ui),
+        Some(Typed::Chart) => return graphs::in_form(key, mods, ui, app),
         None => {}
     }
     if let Some(commands) = finding((key, mods), ui, app, keymap, seen) {

@@ -1,12 +1,14 @@
 //! The rows of every watcher something reads, who reads each, and the kinds of each context.
 
 mod follows;
+mod graphs;
 mod leases;
 mod logs;
 mod related;
 mod yamls;
 
 pub use follows::{Follow, Follows, Named};
+pub use graphs::{Graphs, Plot, Plotted, REFRESH, Sought};
 pub use logs::{CAP, Log, Logs, Streaming};
 pub use related::Up;
 pub use yamls::{Draft, Yamls};
@@ -48,6 +50,7 @@ pub struct Store {
     due: Option<Timestamp>,
     pub follows: Follows,
     pub logs: Logs,
+    pub graphs: Graphs,
 }
 
 impl Store {

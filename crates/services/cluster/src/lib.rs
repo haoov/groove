@@ -7,14 +7,18 @@ mod writes;
 
 use std::path::PathBuf;
 
-use groove_types::{FollowKey, KubeContext, KubeKind, LogKey, Login, Result, Usage, WatchKey};
+use groove_types::{
+    FollowKey, KubeContext, KubeKind, LogKey, Login, MetricsService, Result, Usage, WatchKey,
+};
 
 pub use groove_contexts::paths;
 pub use groove_kubectl::{Answer, Checked, Exec, LONGEST, RUNS, SHELL, check as checked};
+pub use groove_metrics::{Asked as Charted, Read};
 pub use groove_objects::{Batch, Change, Delta, FRESH, Followed, Logged, Stop};
 pub use groove_objects::{Preview, edited};
 pub use store::{
-    CAP, Draft, Follow, Follows, Log, Logs, Named, Store, Streaming, Up, Watched, Yamls,
+    CAP, Draft, Follow, Follows, Graphs, Log, Logs, Named, Plot, Plotted, REFRESH, Sought, Store,
+    Streaming, Up, Watched, Yamls,
 };
 pub use writes::{
     Allowed, Asked, delete, doomed, patch, preview, restart, restartable, scalable, scale, tried,
@@ -213,4 +217,23 @@ pub async fn exec(exec: &Exec) -> Result<Answer> {
 /// A checked kubectl read run, its JSON through `filter` when one is given.
 pub async fn kubectl(checked: &Checked, filter: Option<&str>) -> Result<Answer> {
     groove_kubectl::run("kubectl", checked, filter).await
+}
+
+/// One read of a chart's query on one context.
+pub async fn chart(paths: Vec<PathBuf>, asked: Charted<'_>) -> Result<Read> {
+    groove_metrics::range(&paths, asked).await
+}
+
+/// The Prometheus and Thanos query services `context` runs.
+pub async fn metrics_found(paths: Vec<PathBuf>, context: String) -> Result<Vec<MetricsService>> {
+    groove_metrics::found(&paths, &context).await
+}
+
+/// Whether the user may read `service` of `context` through the API server's proxy.
+pub async fn may_read(
+    paths: Vec<PathBuf>,
+    context: String,
+    service: MetricsService,
+) -> Result<bool> {
+    groove_metrics::may_read(&paths, &context, &service).await
 }

@@ -1,5 +1,6 @@
 //! What the session capability asks of the store and the pool.
 
+mod charts;
 mod children;
 mod clusters;
 mod log;
@@ -32,6 +33,8 @@ pub struct Contents {
     pub children: Vec<Session>,
     pub log: Vec<groove_types::LogEntry>,
     pub alerted: Vec<groove_types::AlertChild>,
+    pub charts: Vec<groove_types::Chart>,
+    pub chart_range: groove_types::ChartRange,
 }
 
 /// A worktree just made, with what the user should hear about it.
@@ -211,6 +214,8 @@ impl Service {
             children: self.store.children(id).await?,
             log: self.store.log_of(id).await?,
             alerted: self.store.alert_children(id).await?,
+            charts: self.store.charts_of(id).await?,
+            chart_range: self.store.chart_range_of(id).await?,
             repos,
             worktrees,
             status,

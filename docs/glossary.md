@@ -51,6 +51,9 @@ A write from the agent that waits for the user to approve, review or refuse it.
 ### Auto-approve
 A per-session switch: when it is on, an ask is approved as it arrives. A cluster write still waits.
 
+### Chart
+One PromQL query a session reads on one or more of its contexts, drawn over the range all its charts share.
+
 ### Feed
 The rail's log of what the open sessions did, newest first.
 

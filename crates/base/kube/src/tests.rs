@@ -5,6 +5,7 @@ mod logs;
 mod objects;
 mod patch;
 mod pool;
+mod proxy;
 mod quiet;
 mod table;
 

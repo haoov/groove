@@ -27,6 +27,7 @@ pub struct TextStyle {
     pub color: Color,
 }
 
+mod segment;
 mod shape;
 
 pub use shape::Shape;

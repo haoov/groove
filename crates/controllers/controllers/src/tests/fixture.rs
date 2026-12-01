@@ -72,6 +72,8 @@ pub fn with_explorer() -> (tempfile::TempDir, SyncSpawner, Services, AppState) {
         children: vec![],
         log: vec![],
         alerted: vec![],
+        charts: vec![],
+        chart_range: Default::default(),
     });
     (home, spawner, services, state)
 }

@@ -5,6 +5,7 @@ pub mod diff;
 mod face;
 pub(crate) mod files;
 pub mod find;
+pub mod graphs;
 pub mod header;
 mod manual;
 mod open_files;
@@ -81,6 +82,7 @@ fn workspace(ctx: &mut Ctx, app: &AppState, ui: &Ui) {
             diff::draw(ctx, app, ui, body)
         }
         Tab::Resources => resources::draw(ctx, app, ui, body),
+        Tab::Graphs => graphs::draw(ctx, app, ui, body),
     }
 }
 

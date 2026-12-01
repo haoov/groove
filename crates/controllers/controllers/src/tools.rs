@@ -1,5 +1,6 @@
 //! What the agent asks Groove for, answered where the state is.
 
+mod charts;
 mod files;
 mod forge;
 mod kube;
@@ -37,6 +38,10 @@ pub fn answer(state: &mut AppState, services: &Services, spawner: &dyn Spawner, 
         "get_task_template" => task::template(state, spawner, call),
         "read_file" => files::read(state, spawner, call),
         "kube" => kube::read(state, services, spawner, call),
+        "chart_add" => charts::add(state, services, spawner, call),
+        "chart_read" => charts::read(state, spawner, call),
+        "chart_remove" => charts::remove(state, services, spawner, call),
+        "chart_range" => charts::range(state, services, spawner, call),
         tool => match groove_agent_service::tools::named(tool) {
             Some(one) if one.writes => write::asked(state, services, spawner, call),
             _ => call.reply.failed(format!("groove answers no {tool} yet")),

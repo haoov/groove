@@ -1,11 +1,10 @@
 //! A maintenance task: marked by the user, spawning children.
 
 use groove_session_service::ClusterWrite;
-use groove_types::{Alert, AlertChild, Attached, SessionId, SessionKind, Timestamp};
+use groove_types::{Alert, AlertChild, Attached, NewChart, SessionId, SessionKind, Timestamp};
 
 use super::Command;
 use super::open::{Start, begun_with};
-use super::rail::listed;
 use crate::asker::Asker;
 use crate::spawn::record;
 use crate::{AppState, Services, Spawner};
@@ -22,6 +21,8 @@ pub(crate) struct Child {
     pub skill: Option<&'static str>,
     pub alert: Option<Alert>,
     pub attached: Option<Attached>,
+    /// The chart its panel starts with.
+    pub chart: Option<NewChart>,
 }
 
 /// The maintenance and log actions, then the clusters.
@@ -108,17 +109,69 @@ pub(crate) fn spawn_child(
         child.attached,
     );
     let said = format!("spawned {} as {}", session.title, session.id);
-    let (service, parent, id) = (services.session.clone(), parent.clone(), session.id.clone());
-    listed(spawner, async move {
-        service
-            .create_child(&session, &parent, alerted.as_ref(), now)
-            .await?;
-        service.hold_clusters(&session.id, writes);
-        service.flush_clusters().await?;
-        service.set_auto_approve(&session.id, auto).await
-    });
+    let id = session.id.clone();
+    let made = Made {
+        session,
+        parent: parent.clone(),
+        alerted,
+        writes,
+        auto,
+        chart: child.chart,
+    };
+    created(services, spawner, made, now);
     asker.done(|| said);
     Some(id)
+}
+
+/// What a child's rows on disk hold.
+struct Made {
+    session: groove_types::Session,
+    parent: SessionId,
+    alerted: Option<AlertChild>,
+    writes: Vec<ClusterWrite>,
+    auto: bool,
+    chart: Option<NewChart>,
+}
+
+/// The child written down, its clusters and its first chart after it; the rail listed again.
+fn created(services: &Services, spawner: &dyn Spawner, made: Made, now: Timestamp) {
+    let service = services.session.clone();
+    spawner.spawn(Box::pin(async move {
+        let Made {
+            session,
+            parent,
+            alerted,
+            writes,
+            auto,
+            chart,
+        } = made;
+        let written = async {
+            service
+                .create_child(&session, &parent, alerted.as_ref(), now)
+                .await?;
+            service.hold_clusters(&session.id, writes);
+            service.flush_clusters().await?;
+            service.set_auto_approve(&session.id, auto).await?;
+            match chart {
+                Some(new) => service.add_chart(&session.id, &new).await.map(Some),
+                None => Ok(None),
+            }
+        };
+        let written = written.await;
+        Box::new(
+            move |state: &mut AppState, services: &Services, spawner: &dyn Spawner| {
+                match written {
+                    Ok(chart) => {
+                        let open = state.session.get_mut(&session.id);
+                        open.into_iter()
+                            .for_each(|one| one.charts.extend(chart.clone()));
+                    }
+                    Err(e) => state.failed(e),
+                }
+                super::rail::list(services, spawner);
+            },
+        ) as crate::Continuation
+    }));
 }
 
 /// The child under its parent on the rail, the cluster it holds; the writes that cluster needs.

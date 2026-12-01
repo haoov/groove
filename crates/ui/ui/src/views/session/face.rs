@@ -19,7 +19,7 @@ impl SessionUi {
         match self.tab {
             Tab::Diff | Tab::Files => true,
             Tab::Resources => self.resources.tab().is_some_and(|one| one.view.edits()),
-            Tab::Overview => false,
+            Tab::Overview | Tab::Graphs => false,
         }
     }
 

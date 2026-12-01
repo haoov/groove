@@ -9,6 +9,7 @@ publish.workspace = true
 [dependencies]
 groove-db = { path = "../../base/db" }
 groove-types = { path = "../../shared/types" }
+serde_json.workspace = true
 sqlx.workspace = true
 thiserror.workspace = true
 

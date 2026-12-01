@@ -140,6 +140,8 @@ impl State {
         open.children = contents.children;
         open.log = contents.log;
         open.alerted = contents.alerted;
+        open.charts = contents.charts;
+        open.chart_range = contents.chart_range;
         for (worktree, path) in contents.read {
             open.mark(&worktree, &path, true);
         }
@@ -203,6 +205,8 @@ impl State {
             children: Vec::new(),
             log: Vec::new(),
             alerted: Vec::new(),
+            charts: Vec::new(),
+            chart_range: groove_types::ChartRange::default(),
         });
     }
 

@@ -102,3 +102,11 @@ fn a_fading_layer_draws_what_it_holds_part_way() {
         "a layer after it fades the same"
     );
 }
+
+#[test]
+fn a_segment_inks_its_line_and_leaves_both_sides() {
+    let image = drawn(|frame| frame.segment((4.0, 4.0), (28.0, 28.0), 2.0, Color::WHITE));
+    assert!(image.pixel(16, 16)[0] > 200, "the line is drawn");
+    assert!(image.pixel(24, 8)[0] < 16, "above it is not");
+    assert!(image.pixel(8, 24)[0] < 16, "nor below it");
+}

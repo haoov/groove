@@ -12,11 +12,12 @@ use super::super::opened::Opened;
 use super::{copy, grouped};
 use crate::ctx::Ctx;
 use crate::hit::Target;
+use crate::views::session::graphs::Metric;
 
 /// A resource's used, request and limit, under the cell the pointer rests on.
 pub(super) struct Tip {
     under: Rect,
-    lines: [(&'static str, String); 3],
+    lines: [(&'static str, String); 4],
 }
 
 /// Folded at first unless it is not ready; init containers start folded.
@@ -97,6 +98,10 @@ pub(super) fn row(
     let columns = columns((&caret, &meter));
     let laid = grouped::single(ctx, &columns, header).one(ctx, rect, shown);
     let cell = |at: usize| laid.cell(0, at);
+    ctx.hit(
+        cell(4),
+        Target::ChartThis(one.name.clone(), Metric::Restarts),
+    );
     let mut tip = None;
     for (at, memory, lines) in [(6, false, cpu_tip), (7, true, memory_tip)] {
         let target = Target::ContainerUsage(one.name.clone(), memory);
@@ -151,13 +156,14 @@ fn metered(
     (request, limit): &(Option<String>, Option<String>),
     used: Option<f64>,
     write: fn(f64) -> String,
-) -> (Cell<'static>, [(&'static str, String); 3]) {
+) -> (Cell<'static>, [(&'static str, String); 4]) {
     let none = || "none".to_string();
     let said = used.map(write);
     let lines = [
         ("used", said.clone().unwrap_or_else(|| "–".into())),
         ("request", request.clone().unwrap_or_else(none)),
         ("limit", limit.clone().unwrap_or_else(none)),
+        ("click", "charts it".into()),
     ];
     let read = |one: &Option<String>| one.as_deref().and_then(quantity);
     let Some(gauge) = gauge(read(request), read(limit), used) else {

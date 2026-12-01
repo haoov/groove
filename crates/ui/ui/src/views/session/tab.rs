@@ -13,6 +13,8 @@ pub enum Tab {
     Files,
     /// The objects of the clusters the session holds.
     Resources,
+    /// The session's charts over one range.
+    Graphs,
 }
 
 impl Default for Face {
@@ -23,7 +25,13 @@ impl Default for Face {
 
 impl Tab {
     /// Every tab, in the order the strip shows them.
-    pub const ALL: [Tab; 4] = [Tab::Overview, Tab::Diff, Tab::Files, Tab::Resources];
+    pub const ALL: [Tab; 5] = [
+        Tab::Overview,
+        Tab::Diff,
+        Tab::Files,
+        Tab::Resources,
+        Tab::Graphs,
+    ];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -31,13 +39,14 @@ impl Tab {
             Tab::Diff => "Diff",
             Tab::Files => "Files",
             Tab::Resources => "Kubernetes",
+            Tab::Graphs => "Graphs",
         }
     }
 
     /// Whether the tab brings its own list beside the workspace.
     pub fn has_sidebar(self) -> bool {
         match self {
-            Tab::Overview => false,
+            Tab::Overview | Tab::Graphs => false,
             Tab::Diff | Tab::Files | Tab::Resources => true,
         }
     }

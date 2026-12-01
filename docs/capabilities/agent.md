@@ -45,6 +45,13 @@ runs the binary as an argument list, never through a shell. A read names a conte
 session holds and a namespace it holds, takes only read verbs and flags, and never prints
 a secret's data. Attaching or letting go of a cluster is a write, through the queue.
 
+**The agent charts metrics through Groove, and asks nobody.** `chart_add`, `chart_read`,
+`chart_remove` and `chart_range` are reads. `chart_read` answers numbers, not pixels: each
+series' min, max, last value and trend, then the session's pushes and cluster writes in the
+range. A context with no metrics service is refused. Enforced by
+`the_agent_adds_a_chart_and_reads_it_back_without_asking_the_user` and
+`a_chart_on_a_context_with_no_metrics_service_is_refused`.
+
 **The agent writes to a cluster only through `kube_patch` and `kube_delete`.** Groove reads
 the object, tries the patch or the delete on that version with a server dry run, and queues
 it with the diff of the object's YAML; a delete shows the whole object going. It waits for

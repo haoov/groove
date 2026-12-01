@@ -6,6 +6,7 @@ mod board;
 mod clusters;
 mod drag;
 mod focus;
+mod graphs;
 mod menu;
 mod rail;
 mod resources;
@@ -15,6 +16,7 @@ mod sidebar;
 mod skilled;
 mod surface;
 
+pub(super) use graphs::{applied as graph_applied, pointed as graph_pointed};
 pub(super) use menu::asked;
 pub(super) use sidebar::act_on;
 pub(super) use surface::{at, middle};
@@ -93,7 +95,9 @@ pub(super) fn moved(
         }
         Some(Held::Text) => return extended((x, y), ui, app, hits, metrics),
         Some(Held::Column(_)) => resources::dragged(ui, x, metrics),
-        None => {}
+        None => {
+            graphs::pointed(ui, app, hits, (x, y));
+        }
     }
     Vec::new()
 }
@@ -169,6 +173,10 @@ fn tasked(target: Option<Target>, ui: &mut Ui, app: &AppState) -> Vec<Command> {
         Some(Target::MrPage(url)) => vec![Command::Delivery(delivery::Command::BrowseMr { url })],
         Some(Target::TaskPage(url) | Target::Link(url)) => one_task(task::Command::Browse { url }),
         Some(Target::LogRemove(entry)) => removed(app, entry),
+        Some(Target::Chart(hit)) => graphs::clicked(hit, ui, app),
+        Some(one @ (Target::ChartThis(..) | Target::ContainerUsage(..))) => {
+            graphs::this(one, ui, app)
+        }
         one => staging(one, ui, app),
     }
 }

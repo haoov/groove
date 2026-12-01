@@ -8,6 +8,7 @@ use groove_controllers::config_service::{Preference, SignIn};
 
 mod agent;
 mod clusters;
+mod metrics;
 
 use self::agent::{routine, skill};
 use super::SettingsUi;

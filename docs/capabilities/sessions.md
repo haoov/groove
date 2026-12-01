@@ -44,6 +44,37 @@ object or its scale, no other part. Enforced by
 `a_session_on_one_namespace_writes_there_and_nowhere_else` and
 `a_name_that_steps_out_of_its_path_or_a_part_groove_does_not_write_is_refused`.
 
+## Graphs
+
+**A session charts its metrics on one panel.** A [chart](../glossary.md#chart) is one PromQL query on one or more
+contexts the session holds. Groove reads each context's Prometheus or Thanos through the
+API server's service proxy, as the user, never through `kube_exec`. The charts and their
+range stay with the session across restarts. Enforced by
+`the_charts_and_their_one_range_stay_with_the_session`,
+`a_session_s_charts_and_their_range_stay_until_removed` and
+`a_service_answers_through_the_api_server_s_proxy_with_its_query`.
+
+**Every chart of a session shows one range.** The range is hours back from now, read again
+every 30 s, or a fixed window, read once. Enforced by
+`a_range_takes_about_three_hundred_points_whatever_its_span` and `a_fixed_window_is_read_once`.
+
+**A read costs the cluster little.** The panel reads only while its tab shows, one read at a
+time a chart and context, and only the new points after the first read. A failed read backs
+off from 10 s to 5 min. A query the service refuses waits for an edit. Enforced by
+`the_panel_reads_each_chart_once_until_its_next_refresh`,
+`a_live_chart_is_read_once_at_a_time_then_only_for_its_tail` and
+`a_failed_read_backs_off_and_a_refused_query_waits_for_an_edit`.
+
+**A query asks for what the panel can draw.** About 300 points a series, a 20 s timeout, at
+most 20 series a context, and downsampled data past two days. Enforced by
+`a_range_query_asks_about_three_hundred_points_and_keeps_the_finite_ones` and
+`a_long_range_reads_downsampled_data_and_the_series_stop_at_the_cap`.
+
+**An alert's child starts with the alert's chart.** Groove reads the expression from the
+`g0.expr` of the alert's graph link, on the alert's cluster. Enforced by
+`an_alert_s_child_starts_with_a_chart_of_its_expression` and
+`an_alert_s_graph_link_gives_up_its_expression`.
+
 ## Maintenance tasks
 
 **The user marks a task as [maintenance](../glossary.md#maintenance-task) in Groove**, from the palette; nothing reads it off the

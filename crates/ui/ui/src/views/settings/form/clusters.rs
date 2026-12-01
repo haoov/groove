@@ -99,6 +99,9 @@ fn known(ctx: &mut Ctx, rect: Rect, app: &AppState, added: &[ClusterConfig]) {
         Column::plain("", Width::Fit("")),
         Column::plain("context", Width::FitCell(&sample)),
         Column::plain("read-only", Width::Fit("read-only")),
+        Column::plain("metrics", Width::Fit("monitoring/prometheus-operated:9090")),
+        Column::plain("", Width::Fit("next")),
+        Column::plain("", Width::Fit("no get on services/proxy")),
         Column::plain(
             "login",
             Width::Fit("sign-in refused · log in from a terminal"),
@@ -129,6 +132,7 @@ fn context<'a>(app: &AppState, one: &'a ClusterConfig) -> Shown<'a, Target> {
     let switch = |on, change| Act::Toggle(on, Target::ClusterSet(name.clone(), change));
     let (said, role) = login(app, &one.context);
     let hue = Role::Hue(one.hue);
+    let [metrics, next, access] = super::metrics::slots(app, one);
     Shown::row(vec![
         Slot::from(Act::Mark(
             Mark::Context,
@@ -137,6 +141,9 @@ fn context<'a>(app: &AppState, one: &'a ClusterConfig) -> Shown<'a, Target> {
         )),
         Cell::label(one.context.as_str(), hue).into(),
         switch(one.read_only, ClusterChange::ReadOnly(!one.read_only)).into(),
+        metrics,
+        next,
+        access,
         Cell::small(said, role).into(),
         Act::Button("remove", Target::ClusterRemove(name.clone())).into(),
     ])

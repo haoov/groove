@@ -122,3 +122,35 @@ fn an_alert_on_a_cluster_groove_does_not_know_attaches_none() {
     );
     assert!(at.state.errors.is_empty(), "{:?}", at.state.errors);
 }
+
+#[test]
+fn an_alert_s_child_starts_with_a_chart_of_its_expression() {
+    let mut alert = firing("a", "prod-eu");
+    alert.source_url =
+        Some("https://thanos.example.com/graph?g0.expr=up%20%3D%3D%200&g0.tab=1".into());
+    let mut at = alerted(vec![alert]);
+    let config = at.state.config.config.as_mut().expect("a config");
+    let held = config
+        .clusters
+        .iter_mut()
+        .find(|one| one.context == "prod-eu");
+    held.expect("prod-eu added").metrics = Some(groove_types::MetricsService {
+        namespace: "monitoring".into(),
+        name: "thanos-query".into(),
+        scheme: "http".into(),
+        port: 9090,
+    });
+    investigate(&mut at, "a");
+    let child = children(&at)[0].clone();
+    let charts = &at.state.session.get(&child).expect("the child").charts;
+    assert_eq!(charts.len(), 1);
+    assert_eq!(charts[0].promql, "up == 0");
+    assert_eq!(charts[0].contexts, ["prod-eu"]);
+    assert_eq!(charts[0].origin, groove_types::ChartOrigin::Alert);
+    let kept = at.spawner.block_on(at.services.session.contents(&child));
+    assert_eq!(
+        kept.expect("contents").charts.len(),
+        1,
+        "the chart written after the child"
+    );
+}
