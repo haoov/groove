@@ -1384,6 +1384,7 @@ version = "1.0.0-beta.2"
 dependencies = [
  "groove-contexts",
  "groove-kubectl",
+ "groove-metrics",
  "groove-objects",
  "groove-text",
  "groove-types",
@@ -1663,6 +1664,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "groove-metrics"
+version = "1.0.0-beta.2"
+dependencies = [
+ "groove-kube",
+ "groove-types",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "wiremock",
+]
+
+[[package]]
 name = "groove-mrs"
 version = "1.0.0-beta.2"
 dependencies = [
@@ -1749,6 +1762,7 @@ version = "1.0.0-beta.2"
 dependencies = [
  "groove-db",
  "groove-types",
+ "serde_json",
  "sqlx",
  "thiserror 2.0.20",
  "tokio",

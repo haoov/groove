@@ -16,6 +16,8 @@ struct Vertex {
     shape: [f32; 4],
     /// The hexes' corner radius when their edges are drawn.
     lattice: f32,
+    /// A line's ends from the centre, drawn instead of a fill.
+    segment: [f32; 4],
 }
 
 /// Consecutive quads under one scissor.
@@ -140,6 +142,7 @@ fn push_vertices(
             half,
             shape: [shape.radius, shape.stroke, shape.blur, shape.hatch],
             lattice: shape.lattice,
+            segment: shape.segment,
         });
     }
 }
@@ -174,7 +177,7 @@ fn pipeline(device: &wgpu::Device, format: wgpu::TextureFormat) -> wgpu::RenderP
                 step_mode: wgpu::VertexStepMode::Vertex,
                 attributes: &wgpu::vertex_attr_array![
                     0 => Float32x2, 1 => Float32x4, 2 => Float32x2, 3 => Float32x2, 4 => Float32x4,
-                    5 => Float32
+                    5 => Float32, 6 => Float32x4
                 ],
             })],
             compilation_options: Default::default(),

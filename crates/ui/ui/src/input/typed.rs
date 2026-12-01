@@ -15,6 +15,8 @@ pub(super) enum Typed {
     Search,
     /// The find bar of an Application's resources.
     ArgoSearch,
+    /// A form of the graphs tab.
+    Chart,
 }
 
 /// The field typed in, while it is drawn; a hidden one keeps its text.
@@ -34,6 +36,7 @@ pub(super) fn keyed(ui: &Ui, app: &AppState) -> Option<Typed> {
             Some(Typed::Search)
         }
         _ if resources && argo_typing(ui) => Some(Typed::ArgoSearch),
+        _ if tab == Tab::Graphs && session.graphs.form.is_some() => Some(Typed::Chart),
         _ => None,
     }
 }

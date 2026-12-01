@@ -3,6 +3,7 @@
 pub mod agent;
 pub mod alert;
 pub mod asker;
+pub mod chart;
 pub mod cluster;
 pub mod config;
 pub mod delivery;

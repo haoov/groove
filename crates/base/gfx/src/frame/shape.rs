@@ -12,4 +12,6 @@ pub struct Shape {
     /// The corner radius of hexes whose edges are drawn, `stroke` wide, instead of a fill,
     /// counted from the window's corner; none fills it. A fade keeps those near the middle.
     pub lattice: f32,
+    /// The ends of a line `stroke` wide, from the quad's centre; all zero fills it.
+    pub segment: [f32; 4],
 }

@@ -16,6 +16,7 @@ mod menu;
 mod modal;
 mod neurons;
 mod pane;
+mod plot;
 mod popup;
 mod question;
 mod scrolled;
@@ -47,6 +48,7 @@ pub use modal::{
 };
 pub use neurons::{NEURON_MS, neurons};
 pub use pane::{Side, aside_bounds, glass_aside};
+pub use plot::{CARD_ROWS, Drawn, Plot, moment, plot, short};
 pub use popup::{Piece, Said, popup};
 pub use question::{Steps, offer, question};
 pub use scrolled::scrolled;

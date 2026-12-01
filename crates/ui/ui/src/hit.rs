@@ -64,6 +64,7 @@ pub enum Scroller {
     Column(u8),
     /// A maintenance task's alerts.
     Alerts,
+    Graphs,
 }
 
 impl Scroller {
@@ -80,13 +81,14 @@ impl Scroller {
             Scroller::Resources => 7,
             Scroller::Kinds => 8,
             Scroller::Alerts => 9,
+            Scroller::Graphs => 10,
             Scroller::Column(which) => OWN + which as usize,
         }
     }
 }
 
 /// The scrollers ahead of the board's columns.
-const OWN: usize = 10;
+const OWN: usize = 11;
 
 /// Where everything was drawn this frame.
 #[derive(Debug, Default)]

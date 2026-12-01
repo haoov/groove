@@ -53,6 +53,12 @@ user's and the agent's, before any request leaves. Enforced by
 `a_read_only_context_refuses_the_patch_before_any_request`.
 Namespaces belong to the session that attaches the context, not to the context.
 
+**A context may name its metrics service.** Settings finds the Prometheus and Thanos query
+services by their labels, Thanos first, and checks that the user may `get` their
+`services/proxy`. A refusal is said, never fixed from Groove. Enforced by
+`the_query_services_are_found_by_their_labels_thanos_first` and
+`an_access_review_says_whether_the_proxy_may_be_read`.
+
 **The kubeconfig is read again each time Settings opens**, and every added context is
 checked. A refused sign-in is said, never fixed from Groove: the user signs in from a
 terminal.

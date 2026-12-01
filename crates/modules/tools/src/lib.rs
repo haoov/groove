@@ -2,6 +2,7 @@
 
 pub mod answers;
 mod arguments;
+mod charts;
 mod cluster;
 mod reads;
 mod said;
@@ -44,6 +45,7 @@ impl Tool {
 pub fn all() -> Vec<Tool> {
     let mut out = reads::all();
     out.extend(cluster::all());
+    out.extend(charts::all());
     out.extend(writes::all());
     out
 }

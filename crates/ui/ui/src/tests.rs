@@ -21,6 +21,7 @@ mod focus;
 mod focus_ring;
 mod frame;
 mod glass;
+mod graphs;
 mod hover;
 mod keymap;
 mod manual;
@@ -309,6 +310,8 @@ fn open(id: &str, title: &str) -> Open {
         children: vec![],
         log: vec![],
         alerted: vec![],
+        charts: vec![],
+        chart_range: Default::default(),
     }
 }
 

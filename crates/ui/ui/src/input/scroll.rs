@@ -64,6 +64,7 @@ fn in_tab(ui: &mut Ui, hits: &Hits, delta: Delta, tokens: &Tokens) {
     let pixels = |height: f32| delta.down(height);
     match ui.session.tab {
         Tab::Overview => ui.wheeled(Scroller::Overview, pixels(tokens.row), hits),
+        Tab::Graphs => ui.wheeled(Scroller::Graphs, pixels(tokens.row), hits),
         Tab::Resources if ui.session.face() != crate::views::session::Face::File => {
             ui.wheeled(Scroller::Resources, pixels(tokens.row), hits)
         }

@@ -251,6 +251,9 @@ pub enum Target {
     Note(groove_types::NoteOrigin, NoteButton),
     /// What the composer of the note being typed offers.
     Compose(super::Composing),
+    Chart(crate::views::session::graphs::ChartHit),
+    /// A container's cell in describe whose metric a click charts.
+    ChartThis(String, crate::views::session::graphs::Metric),
 }
 
 impl Target {

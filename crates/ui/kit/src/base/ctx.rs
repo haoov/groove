@@ -162,6 +162,10 @@ impl<'a, A: App> Ctx<'a, A> {
         self.frame.ring(rect, color, radius, stroke);
     }
 
+    pub(crate) fn segment(&mut self, from: (f32, f32), to: (f32, f32), width: f32, color: Color) {
+        self.frame.segment(from, to, width, color);
+    }
+
     pub(crate) fn text(&mut self, text: &str, x: f32, y: f32, height: f32, style: TextStyle) {
         self.frame.text(text, x, y, height, style);
     }

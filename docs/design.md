@@ -358,7 +358,7 @@ Kubernetes tab. A title or a
 label too long for its line is cut with an ellipsis; no line wraps; a tab's status badges
 keep their room before the cut, and a badge with no room left is dropped.
 
-**Tabs.** `Overview · Diff · Files · Kubernetes`, the last while the session holds a cluster.
+**Tabs.** `Overview · Diff · Files · Kubernetes · Graphs`, Kubernetes while the session holds a cluster.
 
 | Tab | Shows | Sidebar |
 |---|---|---|
@@ -366,6 +366,7 @@ keep their room before the cut, and a badge with no room left is dropped.
 | diff | the whole change as one stream, inline or split, notes inline, editable on its new side | one search field, always there, a hairline box with no ground, for a path or for text, a click on the other term's name switching it; then a strip that picks the list, its rows lit and held on square grounds edge to edge as the rail's are (enforced by `one_search_field_always_stands_over_the_strip_and_switches_its_term`): files — the files that changed, a click scrolls the stream to one, with stage, unstage and discard by right click; commits — the branch's own log, a commit opens its change read-only; notes — the session's annotations and threads, open, resolved or all, under the file each stands on and the MR's own last, two lines a note; a note scrolls to its line, a resolved one opened |
 | files | the open files, one tab each with a dot while it owes the disk; the active one on the code surface, marked where the change touched it | the search bar, then a strip that picks the list: notes — the diff's own list, a note opening its file at its line; files — the whole worktree as a tree with the path operations by right click; a click opens a file in the preview tab, in italic, which the next click replaces; a double click or the first edit keeps it. A found line opens at the line. A tab's right click offers close, close others and close all, which leave an unsaved file open; a middle click closes it |
 | kubernetes | the list tab, titled by its kind and its count, and a tab for each object opened from it; [Kubernetes tab](#kubernetes-tab) draws both | the kinds the contexts serve, under headings that fold |
+| graphs | the session's charts under the range they share; [Graphs tab](#graphs-tab) draws them | none |
 
 **One code surface.** The Files tab's editor and the Diff tab's two views are one surface,
 which the gutter holds together.
@@ -603,6 +604,27 @@ click of something ordinary.
   headings and the kinds; Enter folds a heading or lists a kind. No counts, no health
   marks. A heading or a kind under the pointer lights on glass, and the kind shown stands
   on a rounded ground.
+
+### Graphs tab
+
+- **Band.** The range every chart shows: `last` 15m to 7d as glass tabs, or `From–to`, a
+  fixed window in UTC. Then the window, live or fixed, the marks' legend, and `+ Chart`.
+- **Cards.** Two abreast where they fit, each a sunk card: its title, its contexts each in
+  its hue, its unit, its last value and trend, then edit and remove. Under them its lines,
+  its values up the left and its times along the foot, and its query or why its read
+  failed. One context draws its series through the hues; several draw each in its own hue.
+- **Marks.** The session's pushes and cluster writes stand on every time axis, dashed.
+- **Cursor.** The pointer over any chart moves one cursor across all of them; a tip on
+  glass reads each line at it.
+- **Form.** `+ Chart`, the pencil and `From–to` open a form over the cards. Tab steps
+  through its fields, Enter sends it, Esc closes it.
+- **Chart this.** A click on a container's CPU, memory or restarts in describe charts it,
+  and the Graphs tab shows.
+
+Enforced by `the_graphs_tab_draws_each_chart_under_the_range_they_share`,
+`a_preset_sets_the_one_range_of_every_chart`,
+`a_chart_is_typed_in_its_form_and_sent_once_whole` and
+`the_pointer_over_a_chart_moves_the_one_cursor_and_its_tip_reads_the_series`.
 
 ### Review sheet
 

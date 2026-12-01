@@ -89,6 +89,7 @@ pub fn investigate(
         beside: false,
         skill: Some("groove:investigate"),
         attached: attached(state, &alert),
+        chart: charted(state, &alert),
         alert: Some(alert),
     };
     crate::session::spawn_child(state, services, spawner, parent, child, Asker::Ui);
@@ -101,6 +102,25 @@ fn attached(state: &AppState, alert: &Alert) -> Option<Attached> {
     Some(Attached {
         context,
         namespace: alert.namespace.clone(),
+    })
+}
+
+/// The alert's expression on its cluster, when its link carries one and the cluster has metrics.
+fn charted(state: &AppState, alert: &Alert) -> Option<groove_types::NewChart> {
+    let promql = groove_types::expression_of(alert.source_url.as_deref()?)?;
+    let context = alert.cluster.clone()?;
+    state
+        .config
+        .known_cluster(&context)
+        .ok()?
+        .metrics
+        .as_ref()?;
+    Some(groove_types::NewChart {
+        title: alert.title.clone(),
+        unit: String::new(),
+        promql,
+        contexts: vec![context],
+        origin: groove_types::ChartOrigin::Alert,
     })
 }
 
