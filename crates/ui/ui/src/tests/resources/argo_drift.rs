@@ -88,7 +88,7 @@ fn deployed(name: &str) -> groove_types::AppResource {
 }
 
 /// The Application with two Deployments out of sync, its tab open, Deployments served.
-fn drifting() -> (
+pub(super) fn drifting() -> (
     groove_controllers::AppState,
     crate::Ui,
     groove_types::KubeKind,
@@ -103,7 +103,7 @@ fn drifting() -> (
     (app, ui, kind)
 }
 
-fn row(kind: &groove_types::KubeKind, name: &str) -> Target {
+pub(super) fn row(kind: &groove_types::KubeKind, name: &str) -> Target {
     let link = crate::views::session::resources::Link {
         context: "staging".into(),
         kind: kind.clone(),

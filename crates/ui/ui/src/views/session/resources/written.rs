@@ -1,5 +1,6 @@
 //! A write a list row asks before it lands: a scale, a restart, a delete, or an Application's sync.
 
+use groove_controllers::cluster_service::SyncResource;
 use groove_controllers::session_service::Open;
 use groove_controllers::{AppState, Command, cluster};
 use groove_gfx::{Edges, Rect};
@@ -15,6 +16,8 @@ pub struct Written {
     pub uid: String,
     pub link: Link,
     pub write: Write,
+    /// The Application's resources a sync is kept to; none for the whole of it.
+    pub resources: Vec<SyncResource>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -58,8 +61,16 @@ impl Written {
             Write::Restart => format!("restart {}?", self.link.name),
             Write::Scale(_) => format!("scale {} to", self.link.name),
             Write::Delete => format!("delete {}?", self.link.name),
-            Write::Sync { prune: false } => format!("sync {}?", self.link.name),
-            Write::Sync { prune: true } => format!("sync {} and prune?", self.link.name),
+            Write::Sync { prune } => {
+                let what = match self.resources.as_slice() {
+                    [one] => format!("{} {} of {}", one.kind, one.name, self.link.name),
+                    _ => self.link.name.clone(),
+                };
+                match prune {
+                    true => format!("sync {what} and prune?"),
+                    false => format!("sync {what}?"),
+                }
+            }
             Write::Refresh { .. } => format!("refresh {}?", self.link.name),
         }
     }
@@ -71,6 +82,7 @@ impl Written {
                 session,
                 app: link.pod(),
                 prune,
+                resources: self.resources,
             },
             Write::Refresh { hard } => cluster::Command::ArgoRefresh {
                 app: link.pod(),

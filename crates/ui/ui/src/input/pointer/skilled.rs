@@ -31,7 +31,7 @@ pub(super) fn menu(
         crate::hit::Target::ResourceRow(uid) => {
             (shells(app, &link), writes(ui, app, (&session, uid), &link))
         }
-        _ => Default::default(),
+        other => (Vec::new(), super::synced::one(ui, app, &session, other)),
     };
     if writes.is_empty() && offered.is_empty() {
         return None;
@@ -75,6 +75,7 @@ fn writes(ui: &Ui, app: &AppState, (session, uid): (&SessionId, &str), link: &Li
             uid: uid.to_string(),
             link: link.clone(),
             write,
+            resources: Vec::new(),
         }))
     };
     writes.into_iter().map(asked).collect()

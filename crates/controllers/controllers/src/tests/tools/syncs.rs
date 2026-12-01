@@ -110,6 +110,7 @@ fn the_user_s_sync_off_the_hub_is_refused() {
         session: groove_types::SessionId::new(&id),
         app: ("kind".into(), "argocd".into(), "shop".into()),
         prune: false,
+        resources: Vec::new(),
     };
     dispatch(Cmd::Cluster(sync), &mut state, &services, &spawner);
     spawner.drain(&mut state, &services);

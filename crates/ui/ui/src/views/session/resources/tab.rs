@@ -54,7 +54,10 @@ pub fn draw(ctx: &mut Ctx, body: Rect, app: &AppState, (ui, tab): (&crate::Ui, &
         View::Logs => logs::draw(ctx, rest, app, (ui, tab)),
         View::Describe => describe::draw(ctx, rest, app, (tab, object), dragged),
         View::Resources => match object.app.as_deref() {
-            Some(part) => managed::draw(ctx, rest, (app, tab, part), dragged),
+            Some(part) => {
+                let rest = asked_sync(ctx, rest, ui, tab);
+                managed::draw(ctx, rest, (app, tab, part), dragged)
+            }
             None => describe::draw(ctx, rest, app, (tab, object), dragged),
         },
         View::Diff => drifted(ctx, rest, (app, ui), tab),

@@ -21,28 +21,19 @@ pub(super) fn dispatched(
             session,
             app,
             prune,
-        } => asked((state, spawner), (session, app), prune),
+            resources,
+        } => {
+            let sync = ArgoSync { prune, resources };
+            sync_asked((state, spawner), (session, app), sync, Asker::Ui)
+        }
         Command::ArgoRefresh { app, hard } => refresh(state, spawner, app, hard),
         other => return Some(other),
     }
     None
 }
 
-/// The user's sync of the whole Application.
-fn asked(
-    (state, spawner): (&mut AppState, &dyn Spawner),
-    (session, app): (SessionId, Named),
-    prune: bool,
-) {
-    let whole = ArgoSync {
-        prune,
-        resources: Vec::new(),
-    };
-    sync((state, spawner), (session, app), whole, Asker::Ui);
-}
-
 /// `app` synced once the session may: the hub writable and held, its destination not read-only.
-pub(crate) fn sync(
+pub(crate) fn sync_asked(
     (state, spawner): (&mut AppState, &dyn Spawner),
     (session, app): (SessionId, Named),
     sync: ArgoSync,
@@ -53,10 +44,15 @@ pub(crate) fn sync(
     }
     let paths = (state.env.kubeconfig.clone(), state.env.home.clone());
     let (hub, namespace, name) = app;
-    let subject = match sync.prune {
-        true => format!("{hub} · sync {namespace}/{name} with prune"),
-        false => format!("{hub} · sync {namespace}/{name}"),
-    };
+    let mut subject = format!("{hub} · sync {namespace}/{name}");
+    if let [one] = sync.resources.as_slice() {
+        subject.push_str(&format!(" · {} {}", one.kind, one.name));
+    } else if !sync.resources.is_empty() {
+        subject.push_str(&format!(" · {} resources", sync.resources.len()));
+    }
+    if sync.prune {
+        subject.push_str(" with prune");
+    }
     let argo = ArgoApp {
         hub,
         namespace,

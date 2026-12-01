@@ -46,11 +46,12 @@ pub enum Command {
     ArgoRevision { revised: Box<Revised> },
     /// `cluster.argo_windows`: an Application's sync windows, read from Argo CD.
     ArgoWindows { app: Named },
-    /// `cluster.argo_sync`: an Application synced through Argo CD, pruning when `prune`.
+    /// `cluster.argo_sync`: an Application synced through Argo CD, or only `resources` when named.
     ArgoSync {
         session: SessionId,
         app: Named,
         prune: bool,
+        resources: Vec<groove_cluster_service::SyncResource>,
     },
     /// `cluster.argo_refresh`: an Application compared with its sources again, `hard` past the cache.
     ArgoRefresh { app: Named, hard: bool },

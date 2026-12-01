@@ -14,6 +14,7 @@ mod shell;
 mod sidebar;
 mod skilled;
 mod surface;
+mod synced;
 
 pub(super) use menu::asked;
 pub(super) use sidebar::act_on;

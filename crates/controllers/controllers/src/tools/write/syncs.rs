@@ -61,7 +61,7 @@ pub(super) fn run(state: &mut AppState, spawner: &dyn Spawner, write: Write) {
                 let named = (app.hub, app.namespace, app.name);
                 let session = write.session;
                 let asker = Asker::Agent(write.reply);
-                crate::cluster::argo::sync((state, spawner), (session, named), sync, asker);
+                crate::cluster::argo::sync_asked((state, spawner), (session, named), sync, asker);
             },
         ) as Continuation
     }));

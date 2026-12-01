@@ -51,6 +51,7 @@ fn argo(target: &Target, ui: &mut Ui, app: &AppState) -> Option<Vec<Command>> {
         uid: String::new(),
         link: tab.link.clone(),
         write,
+        resources: Vec::new(),
     };
     if write.immediate() {
         return Some(vec![written.command()]);

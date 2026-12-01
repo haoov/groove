@@ -587,7 +587,8 @@ click of something ordinary.
   project's sync windows, open or shut, read again each minute; its heading's REFRESH runs
   at once and its SYNC asks over the diff it would apply, a prune toggle off until switched on, then
   opens the resources on the sync; a row's menu offers sync, sync with prune, refresh and
-  hard refresh. A sync sends no sync options, so the Application's own apply; and
+  hard refresh; a resource out of sync or to prune offers its own sync, asked over the
+  resources. A sync sends no sync options, so the Application's own apply; and
   where it syncs to. The summary names the context the
   destination stands on: the Application's own for the in-cluster address, else the one
   added whose server matches, read once from the kubeconfig without a sign-in check. A
